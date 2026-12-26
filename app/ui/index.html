@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DW8XL DLC Tool {ver}</title>
+<link rel="icon" href="icon.ico">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header>
+  <h1>DW8XL DLC Tool <span>{ver}</span></h1><span id="newver" hidden></span>
+  <nav id="nav" aria-label="Sections"></nav>
+  <span class="prefs"><select id="lang" aria-label="Language" title="Language"></select><select id="theme" aria-label="Theme" title="Theme"></select><span class="menu"><button id="help" class="btn small" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="helpmenu" data-en="Help" data-tip="">Help</button><span id="helpmenu" role="menu" aria-labelledby="help" hidden><button id="tutorial" role="menuitem" type="button" title="Open the tutorial">Tutorial</button><a id="manual" role="menuitem" href="manual/manual.en.html" target="_blank" rel="noopener" title="Open the manual at the section of this tab">Manual</a><button id="report" role="menuitem" type="button" title="Save a ZIP with what is needed to fix a problem">Error report…</button><button id="about" role="menuitem" type="button" title="Version, date and link of the project">About</button></span></span><a id="repo" class="btn small" href="{repo}" target="_blank" rel="noopener noreferrer" title="Open the page of the project in the browser">GitHub</a></span>
+  <button id="game" class="path" title="Change the game folder"></button>
+</header>
+<div id="work">
+  <main id="main"></main>
+  <aside id="side" aria-label="3D preview">
+    <div id="stage">
+      <canvas id="gl"></canvas>
+      <p id="stagemsg">Select a costume to see it here.</p>
+      <div id="lamps" class="lamps" hidden></div>
+      <div id="twin" hidden><canvas id="gl2"></canvas><span class="tag" id="twinname"></span><span class="tag" id="mainname"></span></div>
+    </div>
+    <div id="viewbar" hidden>
+      <button data-v="reset" title="Center the model">Center</button>
+      <div class="menu"><button data-v="menu" aria-haspopup="true" aria-expanded="false" title="Turn, textures and lines">View</button><div id="viewmenu" hidden>
+        <button data-v="spin" aria-pressed="false" title="Turn slowly">Turn</button>
+        <button data-v="tex" aria-pressed="true" title="Show textures">Textures</button>
+        <button data-v="wire" aria-pressed="false" title="Show the mesh lines">Lines</button>
+      </div></div>
+      <button data-v="lights" aria-pressed="false" title="Light the model with movable lights and see the relief of the textures">Lights</button>
+      <button data-v="look" aria-pressed="false" title="Antialiasing, anisotropic filtering and sharpness">Quality</button>
+      <button data-v="face" aria-pressed="false" title="Expressions of the face, taken from the game" hidden>Face</button>
+      <button data-v="arm" aria-pressed="false" title="Put a weapon in the hand of the character" hidden>Weapon</button>
+      <button data-v="twin" aria-pressed="false" title="Keep this model on the right and compare it with the next one you open">Compare</button>
+      <button data-v="photo" title="Save a picture of the model, with a transparent background or a color">Photo</button>
+      <button data-v="film" title="Save a motion or a full turn as a GIF, a PNG that moves or a video">Animation</button>
+      <select id="pose" hidden></select>
+    </div>
+    <div id="lightbar" class="strip" hidden></div>
+    <div id="lookbar" class="strip" hidden></div>
+    <div id="armbar" class="strip" hidden></div>
+    <div id="facebar" class="strip" hidden></div>
+    <div id="motionbar" hidden>
+      <div class="bar"><select id="mwho" aria-label="Character"></select><select id="mset" aria-label="Group of motions"></select></div>
+      <div class="bar"><button data-m="-1" title="Previous motion">‹</button><select id="mnum" aria-label="Motion"></select><button data-m="1" title="Next motion">›</button></div>
+      <div class="bar"><button data-m="play" title="Play or stop the motion">Play</button><input id="mat" type="range" min="0" value="0" aria-label="Moment of the motion"><span id="mtime" class="dim"></span></div>
+    </div>
+    <div id="viewinfo"></div>
+  </aside>
+</div>
+<div id="toast" popover="manual" role="status" aria-live="polite"></div>
+<dialog id="dlg"></dialog>
+<script src="lang.js"></script>
+<script src="stage.js"></script>
+<script src="viewer.js"></script>
+<script src="image.js"></script>
+<script src="anim.js"></script>
+<script src="mp4.js"></script>
+<script src="app.js"></script>
+<script src="studio.js"></script>
+<script src="scene.js"></script>
+<script src="faces.js"></script>
+<script src="pick.js"></script>
+<script src="crowd.js"></script>
+</body>
+</html>

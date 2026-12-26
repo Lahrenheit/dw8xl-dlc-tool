@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DW8XL DLC Tool 使用手冊</title>
+<link rel="icon" href="icon.ico">
+<style>:root{--bg:#eef1ef;--panel:#fbfcfb;--line:#c3cbc7;--text:#1b2123;--dim:#55605c;--seal:#b3391f;--code:#e1e6e3;--warn:#805800;font:16px/1.6 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#15191b;--panel:#1d2325;--line:#384246;--text:#e9e6dd;--dim:#a3aba9;--seal:#e07a63;--code:#283033;--warn:#e3b04b;color-scheme:dark}}
+:root:lang(ja){font-family:"Segoe UI","Yu Gothic UI","Meiryo",system-ui,sans-serif}:root:lang(zh-TW){font-family:"Segoe UI","Microsoft JhengHei UI","Microsoft JhengHei",system-ui,sans-serif}:root:lang(zh-CN){font-family:"Segoe UI","Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif}
+*{box-sizing:border-box}html{scroll-padding-top:16px}body{margin:0;background:var(--bg);color:var(--text)}
+a{color:inherit;text-decoration-color:var(--seal);text-underline-offset:3px}a:hover{color:var(--seal)}
+header{display:flex;gap:18px;align-items:center;flex-wrap:wrap;padding:22px clamp(16px,4vw,48px);background:var(--panel);border-bottom:1px solid var(--line)}
+header h1{margin:0;font-size:26px;line-height:1.25}header p{margin:2px 0 0}.dim{color:var(--dim);font-size:14px}
+.langs{margin-left:auto;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px}.langs [aria-current]{font-weight:650;text-decoration:none}
+.cols{display:grid;grid-template-columns:250px minmax(0,820px);gap:44px;padding:24px clamp(16px,4vw,48px) 80px}
+nav{position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow:auto;font-size:15px}nav ol{list-style:none;margin:8px 0 0;padding:0}nav a{display:block;padding:5px 10px;border-left:2px solid var(--line);text-decoration:none}nav a[aria-current]{border-color:var(--seal);color:var(--seal);font-weight:600}
+section{padding-bottom:20px;margin-bottom:28px;border-bottom:1px solid var(--line)}section:last-child{border:0}
+h2{font-size:23px;line-height:1.3;margin:0 0 10px}h3{font-size:17px;margin:26px 0 6px}p{margin:8px 0}ul,ol{margin:8px 0;padding-left:24px}li{margin:5px 0}
+code{background:var(--code);border-radius:4px;padding:1px 5px;font:.9em Consolas,"Cascadia Mono",monospace;overflow-wrap:anywhere}
+.k{font-weight:600;border:1px solid var(--line);background:var(--panel);border-radius:4px;padding:0 6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.note{border:1px solid var(--warn);border-radius:6px;padding:10px 14px;background:var(--panel)}
+figure{margin:16px 0}figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px}figure.small img{width:auto;max-width:min(100%,620px)}figcaption{color:var(--dim);font-size:14px;margin-top:6px}
+.wide{overflow-x:auto}table{border-collapse:collapse;width:100%;margin:12px 0}th,td{text-align:left;vertical-align:top;padding:8px 12px 8px 0;border-bottom:1px solid var(--line)}th{color:var(--dim);font-size:14px;font-weight:600}td:first-child{width:32%}
+@media (max-width:860px){.cols{grid-template-columns:minmax(0,1fr);gap:18px}nav{position:static;max-height:none}.langs{margin-left:0}}
+@media print{nav,.langs{display:none}.cols{display:block;padding:0}body,header{background:#fff}figure,tr,.note{break-inside:avoid}h2,h3{break-after:avoid}}
+</style>
+</head>
+<body>
+<header><img src="icon.ico" alt="" width="56" height="56"><div><h1>DW8XL DLC Tool 使用手冊</h1><p>適用於 Dynasty Warriors 8: Xtreme Legends 與 Empires（PC）</p><p class="dim">版本 2.0.18 · <a href="https://github.com/Lahrenheit/dw8xl-dlc-tool" rel="noopener noreferrer" target="_blank">GitHub</a></p></div><div class="langs" role="navigation" aria-label="語言"><a href="manual.es.html" lang="es" hreflang="es">Español</a><a href="manual.en.html" lang="en" hreflang="en">English</a><a href="manual.zh-TW.html" lang="zh-TW" hreflang="zh-TW" aria-current=page>繁體中文</a><a href="manual.zh-CN.html" lang="zh-CN" hreflang="zh-CN">简体中文</a><a href="manual.ja.html" lang="ja" hreflang="ja">日本語</a></div></header>
+<div class="cols"><nav aria-label="目錄"><strong>目錄</strong><ol><li><a href="#start">這是什麼、如何開啟</a></li><li><a href="#window">視窗</a></li><li><a href="#first">開始使用</a></li><li><a href="#mods">模組：安裝他人製作的 DLC</a></li><li><a href="#dlc">DLC：製作與編輯</a></li><li><a href="#translate">翻譯成英文</a></li><li><a href="#costumes">服裝：遊戲內的清單</a></li><li><a href="#viewer">3D 檢視與貼圖</a></li><li><a href="#scene">場景：多位武將同框拍照</a></li><li><a href="#map">以遊戲場景為背景</a></li><li><a href="#game">遊戲資料</a></li><li><a href="#files">遊戲資料：音訊與壓縮</a></li><li><a href="#saves">存檔</a></li><li><a href="#backups">各項內容的位置</a></li><li><a href="#problems">發生問題時</a></li></ol></nav>
+<main>
+<section id="start"><h2>這是什麼、如何開啟</h2>
+<p>DW8XL DLC Tool 用來製作、安裝與修正非官方 DLC：服裝、音樂、桌布、武器與動物。也能將日文或中文 DLC 轉成英文、更換貼圖並編輯存檔。本工具不包含遊戲本體或其 DLC。</p>
+<ol><li>將整個 ZIP 解壓縮到自己的資料夾，例如「文件」。請勿放在 Program Files：Windows 不允許在那裡儲存設定。</li><li>開啟 <code>DW8XL DLC Tool.bat</code>，若您自行編譯則開啟 <code>.exe</code>。它會在 Edge 或 Chrome 視窗中開啟。無需安裝，離線也能使用。</li><li>關閉視窗後，程式會在幾分鐘內自行結束。</li></ol>
+<p class="note">需要 Windows 10 或 11。變更遊戲檔案前請先關閉遊戲。</p>
+<h3>更新到新版本</h3>
+<p>關閉程式，將新的 ZIP 解壓縮到同一位置並覆蓋原資料夾。您的設定會保留。若要查看是否有新版本，請開啟 <b class="k">關於</b> 並按 <b class="k">檢查新版本</b>。也可以在該處勾選 <b class="k">開啟程式時檢查新版本</b>，預設為關閉。除此之外不會使用網際網路。</p>
+</section><section id="window"><h2>視窗</h2>
+<figure><a href="img/zh-TW/dlc.webp"><img src="img/zh-TW/dlc.webp" width="1440" height="860" loading="lazy" alt="DLC 分頁與選取的服裝。右側是 3D 檢視。"></a><figcaption>DLC 分頁與選取的服裝。右側是 3D 檢視。</figcaption></figure>
+<ul><li><strong>分頁：</strong>每個分頁負責一項工作，本手冊為每個分頁都有一節說明。</li><li><strong>語言與主題：</strong>在右上角。提供五種語言，以及淺色、深色或跟隨系統主題。</li><li><b class="k">說明</b><strong>：</strong>選單，包含 <b class="k">教學</b>（四個步驟）、<b class="k">手冊</b>（開啟對應目前分頁的章節）與 <b class="k">關於</b>（版本、日期與專案連結）。</li><li><strong>遊戲資料夾：</strong>最右邊的按鈕。顯示目前使用的資料夾，也可更換。</li></ul>
+<h3>選擇檔案與資料夾</h3>
+<p>選擇檔案的視窗是程式自己的，不是 Windows 的。您可以在上方貼上路徑後按 <b class="k">前往</b>，或用 <b class="k">磁碟機</b> 查看磁碟機。程式會記住每項工作上次使用的資料夾。</p>
+</section><section id="first"><h2>開始使用</h2>
+<ol><li>選擇遊戲資料夾，也就是含有 <code>LINKDATA.IDX</code> 的資料夾。</li><li>在 <b class="k">模組</b> 分頁按 <b class="k">立即複製 RES</b>。有了這份副本，出問題時就能復原。</li><li>在下方找到您想做的工作。</li></ol>
+<h3>常見用語</h3>
+<div class="wide"><table><thead><tr><th>用語</th><th>說明</th></tr></thead><tbody><tr><td><code>RES</code> 資料夾</td><td>遊戲存放 DLC 的地方。</td></tr><tr><td>控制檔</td><td>DLC 內容的清單，例如 <code>316880E.bin</code>。數字就是它的 ID。</td></tr><tr><td><code>D</code> 檔案</td><td>每個項目的資料：模型、音樂或圖片，例如 <code>D12824E.bin</code>。</td></tr><tr><td>最後一個字母</td><td>語言：<code>E</code> 英文（也含法文與德文）、<code>J</code> 日文、<code>T</code> 中文。遊戲只讀取自己的語言。</td></tr><tr><td><code>LINKDATA</code></td><td>存放原版遊戲資料的大型檔案。</td></tr><tr><td>RIGB</td><td>控制服裝布料與頭髮擺動的檔案。</td></tr></tbody></table></div>
+</section><section id="mods"><h2>模組：安裝他人製作的 DLC</h2>
+<figure><a href="img/zh-TW/mods.webp"><img src="img/zh-TW/mods.webp" width="1440" height="560" loading="lazy" alt="已安裝的模組。最後一個已停用。"></a><figcaption>已安裝的模組。最後一個已停用。</figcaption></figure>
+<h3>安裝</h3>
+<ol><li>按 <b class="k">從資料夾安裝</b> 並選擇模組資料夾，或按 <b class="k">從 ZIP、7Z 或 RAR 安裝</b>。</li><li>查看摘要：內容、缺少的檔案，以及與什麼衝突。此時尚未變更任何內容。</li><li>按 <b class="k">安裝</b>。若模組是日文或中文，程式會詢問是否轉成英文。</li></ol>
+<figure class="small"><a href="img/zh-TW/install.webp"><img src="img/zh-TW/install.webp" width="720" height="330" loading="lazy" alt="安裝與其他模組衝突的模組前所顯示的摘要。"></a><figcaption>安裝與其他模組衝突的模組前所顯示的摘要。</figcaption></figure>
+<div class="wide"><table><thead><tr><th>提示</th><th>意思</th></tr></thead><tbody><tr><td><b class="k">衝突</b></td><td>您 <code>RES</code> 中的另一個 DLC 使用相同編號。<b class="k">以可用編號安裝</b> 會將衝突的服裝移到空閒編號。音樂、武器與桌布不會移動。</td></tr><tr><td><b class="k">可能衝突</b></td><td>使用了不在您 <code>RES</code> 中的已知 DLC 的編號。目前可以使用，但日後安裝該 DLC 時會衝突。</td></tr><tr><td><b class="k">取代</b></td><td>您的某個檔案會被取代。舊檔會保留，並在解除安裝時還原。</td></tr><tr><td><b class="k">可能失敗</b></td><td>缺少檔案，或有檔案損壞。</td></tr><tr><td><b class="k">待修復</b></td><td>檔案是其他語言，或曾被改名。請在 <b class="k">翻譯為英文</b> 修正。</td></tr></tbody></table></div>
+<p class="note">若 Windows 無法開啟 7Z 或 RAR，請用 7-Zip 解壓縮後選擇資料夾。</p>
+<h3>停用與解除安裝</h3>
+<ul><li><b class="k">停用</b> 會將模組移出 <code>RES</code> 並保留其檔案。<b class="k">啟用</b> 會放回去。若遊戲出錯，請逐一停用模組以找出原因。</li><li><b class="k">解除安裝</b> 會移除模組，並還原它所取代的檔案。</li><li>若您是手動複製模組，請重新安裝一次，並勾選關於已在 <code>RES</code> 中之檔案的選項，之後就能解除安裝。</li></ul>
+<h3>檢查與備份 RES</h3>
+<ul><li><b class="k">檢查我的 RES 資料夾</b> 會尋找衝突、缺少的檔案，以及遊戲不讀取的檔名。不會變更任何內容。</li><li><b class="k">立即複製 RES</b> 會建立完整副本。在副本清單中，<b class="k">還原</b> 可還原（會先備份目前的內容），<b class="k">刪除</b> 則會永久刪除。</li></ul>
+<h3>更換貼圖的場景</h3>
+<p>場景模組同樣從 ZIP 安裝。它會更換遊戲內的貼圖，並保留原有的貼圖。若兩個模組更改同一張貼圖，會顯示最後安裝的。<b class="k">解除安裝</b> 會恢復先前的內容。</p>
+</section><section id="dlc"><h2>DLC：製作與編輯</h2>
+<h3>開啟控制檔</h3>
+<p>先選擇語言以縮短清單，再選擇檔案。點選一列即可查看模型或桌布，或聆聽音樂。程式發現的問題會顯示在上方。也會顯示戰役、舞台、裝備等其他種類，但無法新增這些種類。</p>
+<h3>製作新的 DLC</h3>
+<figure class="small"><a href="img/zh-TW/newfile.webp"><img src="img/zh-TW/newfile.webp" width="720" height="254" loading="lazy" alt="輸入時會即時檢查 ID。"></a><figcaption>輸入時會即時檢查 ID。</figcaption></figure>
+<ol><li>按 <b class="k">新增控制檔</b>。</li><li>選擇您遊戲的語言。英文版為 <code>E</code>。</li><li>保留建議的 ID，或輸入另一組六位數字。<b class="k">下一個可用 ID</b> 會找出空閒的 ID。</li><li>按 <b class="k">建立</b>。</li></ol>
+<h3>新增服裝</h3>
+<figure class="small"><a href="img/zh-TW/costume.webp"><img src="img/zh-TW/costume.webp" width="720" height="394" loading="lazy" alt="使用中或保留的編號無法選擇。"></a><figcaption>使用中或保留的編號無法選擇。</figcaption></figure>
+<ol><li>開啟 DLC 後，按 <b class="k">新增服裝</b>。</li><li>選擇武將與編號，範圍為 9 到 48。Xtreme Legends 的五位武將使用 25 到 48。</li><li>輸入名稱。39 個字母以內最安全，上限為 63。中文字每字算兩個。</li><li>選擇資料檔（模型）與其 RIGB。未指定 RIGB 時會使用最常見的一個。</li><li>按 <b class="k">新增服裝</b>。會立即存入 <code>RES</code>。</li></ol>
+<h3>一次新增多套服裝</h3>
+<figure><a href="img/zh-TW/many.webp"><img src="img/zh-TW/many.webp" width="1000" height="402" loading="lazy" alt="新增前列出資料夾中的服裝。"></a><figcaption>新增前列出資料夾中的服裝。</figcaption></figure>
+<ol><li>按 <b class="k">一次新增多套服裝</b> 並選擇資料夾。子資料夾也會一併搜尋。</li><li>檢查清單。武將與名稱取自檔名，編號皆為空閒編號。請取消勾選不需要的項目。</li><li>按 <b class="k">新增服裝</b>。所有服裝會一起新增，也會一起復原。</li></ol>
+<p>若模型沒有 RIGB，會使用您 <code>RES</code> 中最常見的一個：幾乎所有服裝都共用它。</p>
+<h3>新增音樂</h3>
+<figure class="small"><a href="img/zh-TW/music.webp"><img src="img/zh-TW/music.webp" width="720" height="450" loading="lazy" alt="編號與位置都從空閒清單中選擇。"></a><figcaption>編號與位置都從空閒清單中選擇。</figcaption></figure>
+<p>按 <b class="k">新增音樂</b>，選擇編號與清單位置，輸入名稱並選擇檔案。BIN、OGG 與 KVS 皆可，程式會自動轉換。<b class="k">試聽</b> 可在新增前試聽。</p>
+<h3>新增桌布</h3>
+<p><b class="k">新增桌布</b> 可用 PNG 或 JPG 製作桌布，最適合的圖片大小為 1280 × 720。每位武將一張，限前 77 位武將。</p>
+<h3>新增武器或動物</h3>
+<ol><li>按 <b class="k">新增武器或動物</b>，選擇一個已可使用的項目作為起點。若您的 <code>RES</code> 沒有，請選擇其他 DLC 的控制檔。</li><li>選擇編號與名稱。您可以換上其他模型與圖示，或留空以複製原本的。</li><li>在遊戲中，請於將星模式的武器屋透過取得 DLC 的選項領取。在此之前圖鑑會顯示 ???。</li></ol>
+<p class="note">種類、招式與威力與您選擇的武器相同。只能從單一模型的武器開始。這些新編號尚未在遊戲中測試過。</p>
+<h3>變更現有內容</h3>
+<ul><li><b class="k">復原</b> 會復原此 DLC 的上一次變更及其檔案。在關閉程式前，最多可復原 20 次變更。</li><li><b class="k">名稱</b> 可編輯名稱。<code>E</code> 檔案有三個名稱：英文、法文與德文。</li><li><b class="k">編號</b> 可變更服裝的武將或編號，檔案也會一併變更。</li><li><b class="k">刪除</b> 會將項目移出 DLC。其檔案保留在 <code>RES</code> 內的 <code>removed</code> 資料夾。</li><li><b class="k">從其他 DLC 新增</b> 會從同語言的另一個檔案帶入缺少的項目。衝突的服裝與音樂會取得空閒編號，其他衝突項目則不加入。</li><li><b class="k">修正大小</b> 會在記錄的大小與檔案不符時出現。</li><li><b class="k">匯出為 ZIP</b> 會將 DLC 與其檔案打包以便分享。可填寫名稱、作者與說明，安裝時會顯示。可從 <b class="k">模組</b> 分頁安裝。</li></ul>
+<h3>服裝欄位</h3>
+<figure><a href="img/zh-TW/slots.webp"><img src="img/zh-TW/slots.webp" width="1440" height="860" loading="lazy" alt="一位武將的欄位：空閒、使用中與保留。"></a><figcaption>一位武將的欄位：空閒、使用中與保留。</figcaption></figure>
+<p><b class="k">服裝欄位</b> 會顯示所有武將的所有編號。可依名稱、武將、編號與狀態篩選，並直接在空閒欄位新增服裝。</p>
+<ul><li><strong>保留：</strong>由官方 DLC 或已知模組包使用，即使不在您的 <code>RES</code> 中。程式不會提供這些編號，讓您的 DLC 不會與他人的衝突。</li><li><strong>重複：</strong>兩個 DLC 使用相同編號。請用 <b class="k">編號</b> 修正。</li></ul>
+<p><b class="k">已知 DLC</b> 會顯示受保留的 DLC 清單。若缺少某個 DLC，請按 <b class="k">加入控制檔</b> 並選擇其控制檔。</p>
+</section><section id="translate"><h2>翻譯成英文</h2>
+<p>只把檔名最後的字母從 <code>J</code> 或 <code>T</code> 改成 <code>E</code> 並不夠：英文檔案每個項目有三個名稱，其他語言只有一個，因此遊戲會關閉或顯示空白名稱。這項功能在 <b class="k">DLC</b> 分頁的 <b class="k">翻譯為英文</b> 部分，會真正轉換檔案。</p>
+<figure><a href="img/zh-TW/translate.webp"><img src="img/zh-TW/translate.webp" width="1440" height="860" loading="lazy" alt="每個名稱的翻譯與來源。"></a><figcaption>每個名稱的翻譯與來源。</figcaption></figure>
+<ol><li>按 <b class="k">選擇 J 或 T 檔案</b>。</li><li>檢查名稱。標示 <b class="k">需要翻譯</b> 的項目需要自行輸入。</li><li>按 <b class="k">建立英文檔案</b>。資料檔也會一併複製。</li></ol>
+<p>若您已經改過檔名，仍請選擇該檔案並按 <b class="k">修復檔案</b>。</p>
+<p>翻譯使用內建的名稱清單，以及您 <code>RES</code> 中已有的英文 DLC。不會透過網路翻譯。</p>
+</section><section id="costumes"><h2>服裝：遊戲內的清單</h2>
+<p>此分頁變更的是遊戲內部的清單，而不是 DLC。每位武將有 48 個欄位。檔案 0、8383 與 8384 屬於 Xtreme Legends。48 的上限來自遊戲本身：第 49 套服裝的內部編號與下一位武將的第 25 套相同。</p>
+<figure><a href="img/zh-TW/costumes.webp"><img src="img/zh-TW/costumes.webp" width="1440" height="860" loading="lazy" alt="一位武將的服裝。"></a><figcaption>一位武將的服裝。</figcaption></figure>
+<ol><li>按 <b class="k">從遊戲開啟</b>。</li><li>選擇武將，再點選服裝即可檢視。</li><li>在空欄位按 <b class="k">新增</b> 並選擇模型。</li></ol>
+<ul><li><b class="k">編輯</b> 可交換、移動、重新命名或移除服裝，並開關其 RIGB。原版服裝只能交換或移動。</li><li><strong>收藏庫：</strong>保存 49 號以後的服裝。<b class="k">用於遊戲</b> 可將其放入欄位。</li><li><b class="k">從 DLC 控制檔取得名稱</b> 會補上缺少的名稱。</li><li><b class="k">進階</b> 可在清單的副本上作業，而不是直接改遊戲：使用含有 <code>0.data</code>、<code>8383.data</code> 與 <code>8384.data</code> 的資料夾。</li></ul>
+<p class="note">若從遊戲開啟清單，每次變更都會存入遊戲。原始清單保存在備份中。</p>
+</section><section id="viewer"><h2>3D 檢視與貼圖</h2>
+<p>拖曳可旋轉，滾輪可縮放，按住右鍵拖曳可移動。<b class="k">置中</b> 會將模型置中。<b class="k">檢視</b> 選單可自動旋轉，並顯示或隱藏貼圖與線條。</p>
+<figure class="small"><a href="img/zh-TW/pose.webp"><img src="img/zh-TW/pose.webp" width="548" height="812" loading="lazy" alt="以「戒備」姿勢顯示的服裝。"></a><figcaption>以「戒備」姿勢顯示的服裝。</figcaption></figure>
+<p><strong>姿勢：</strong><b class="k">姿勢</b> 選單可變更武將的姿勢。這些姿勢來自遊戲：架式、休息、行走、奔跑、防禦、跳躍等。「站立」由程式提供。選擇遊戲資料夾後即可使用遊戲的姿勢。寬鬆的衣物與長髮會跟隨身體，但不會像遊戲中那樣垂落。只會改變預覽，服裝不變。</p>
+<figure class="small"><a href="img/zh-TW/motion.webp"><img src="img/zh-TW/motion.webp" width="548" height="812" loading="lazy" alt="停在某一時刻的遊戲動作。"></a><figcaption>停在某一時刻的遊戲動作。</figcaption></figure>
+<p><strong>遊戲動作：</strong>直接從已安裝的遊戲讀取，因此請先選擇遊戲資料夾。不會變更任何檔案。適用於 Xtreme Legends。</p>
+<ul><li><b class="k">武將的戰鬥架式</b>：服裝所屬武將持武器時的架式。</li><li><b class="k">選擇動作…</b>：在模型下方開啟控制列。可選擇武將、分類與動作，並顯示動作名稱。</li><li><b class="k">播放</b> 會開始播放。滑桿可停在任意時刻，<b class="k">拍照</b> 會拍下該時刻。</li><li>會顯示身體與雙手，專屬動作也會顯示表情，但不會顯示布料的擺動。</li></ul>
+<figure class="small"><a href="img/zh-TW/lights.webp"><img src="img/zh-TW/lights.webp" width="548" height="812" loading="lazy" alt="以兩盞不同顏色的燈光照亮服裝。"></a><figcaption>以兩盞不同顏色的燈光照亮服裝。</figcaption></figure>
+<p><strong>燈光：</strong><b class="k">燈光</b> 會照亮模型，方便查看貼圖與凹凸的效果。</p>
+<ul><li>每盞燈是一個帶編號的圓圈，拖曳即可移動。滑鼠滾輪或 <b class="k">拉近</b> 與 <b class="k">推遠</b> 可拉近，或移到模型後方。</li><li><b class="k">新增燈光</b> 可再新增一盞，最多六盞。每盞都有各自的顏色與強度。</li><li><b class="k">現成燈光…</b> 提供現成組合：單一燈光、攝影棚、背光或雙色。</li><li><b class="k">環境光</b> 可提亮陰影，<b class="k">光澤</b> 可調整反光。</li><li><b class="k">貼圖的凹凸</b> 會使用服裝的凹凸貼圖（若有）。</li><li><b class="k">燈光隨模型旋轉</b>：關閉時，旋轉模型時燈光保持不動。</li><li>照片會套用這些燈光。這只是預覽，遊戲中的光線並不相同。</li></ul>
+<p><strong>畫質：</strong><b class="k">畫質</b> 會開啟三個選項，只影響畫面與照片，不影響檔案。</p>
+<ul><li><b class="k">反鋸齒</b>：使邊緣平滑。最高選項會以兩倍尺寸繪製，需要較好的顯示卡。</li><li><b class="k">各向異性過濾</b>：斜看時貼圖仍保持清晰。</li><li><b class="k">銳利度</b>：加強貼圖細節。</li></ul>
+<figure class="small"><a href="img/zh-TW/photo.webp"><img src="img/zh-TW/photo.webp" width="860" height="598" loading="lazy" alt="照片視窗，背景為透明。"></a><figcaption>照片視窗，背景為透明。</figcaption></figure>
+<p><strong>照片：</strong><b class="k">拍照</b> 會將模型存成 PNG 圖片，服裝、姿勢、角度與貼圖都和目前看到的相同。</p>
+<ul><li><strong>背景：</strong><b class="k">透明</b> 或 <b class="k">單色</b>。有六種現成顏色，也可用旁邊的色塊選擇其他顏色。預覽中的灰色方格表示透明部分，不會出現在照片中。</li><li><b class="k">構圖</b>：裁切後的模型、正方形內的模型，或與視窗相同的畫面。</li><li><b class="k">長邊</b>：1024、2048 或 4096 像素。</li><li>拖曳照片可旋轉模型。</li><li><b class="k">儲存 PNG</b> 會儲存照片。若已有同名檔案，新照片會加上編號。<b class="k">複製照片</b> 會複製照片，方便貼到其他程式；貼上後背景是否透明取決於該程式。</li></ul>
+<figure class="small"><a href="img/zh-TW/faces.webp"><img src="img/zh-TW/faces.webp" width="548" height="812" loading="lazy" alt="套用在服裝上的遊戲表情。"></a><figcaption>套用在服裝上的遊戲表情。</figcaption></figure>
+<p><strong>表情：</strong><b class="k">表情</b> 會顯示遊戲中該武將的表情。程式會從每位武將的專屬動作中尋找，並保留差異最大的表情，不會自行創造。需要 Xtreme Legends，並已選擇遊戲資料夾。</p>
+<ul><li>點選縮圖即可套用，第一張為移除表情。</li><li><b class="k">表情來源</b>：也可以使用其他武將的表情。</li><li><b class="k">強弱</b>：可減弱表情。最大值與遊戲中相同。</li><li>各武將的專屬動作已包含表情。在 <b class="k">場景</b> 分頁中，每位武將可有各自的表情。</li></ul>
+<figure class="small"><a href="img/zh-TW/weapon.webp"><img src="img/zh-TW/weapon.webp" width="548" height="812" loading="lazy" alt="手持武器的服裝。"></a><figcaption>手持武器的服裝。</figcaption></figure>
+<figure class="small"><a href="img/zh-TW/arms.webp"><img src="img/zh-TW/arms.webp" width="860" height="682" loading="lazy" alt="可供選擇的遊戲武器。"></a><figcaption>可供選擇的遊戲武器。</figcaption></figure>
+<p><strong>武器：</strong><b class="k">武器</b> 可讓武將手持武器。<b class="k">選擇…</b> 會以圖片顯示遊戲的武器，以及 <code>RES</code> 資料夾中各 DLC 的武器；可依名稱或種類搜尋，也可用 <b class="k">從檔案…</b> 使用其他檔案。還可選擇左手、右手或雙手。遊戲中的每種武器會以使用它的武將的方式握持，成對的武器則兩手各持一把。</p>
+<figure class="small"><a href="img/zh-TW/compare.webp"><img src="img/zh-TW/compare.webp" width="548" height="812" loading="lazy" alt="姿勢與燈光相同的兩套服裝。"></a><figcaption>姿勢與燈光相同的兩套服裝。</figcaption></figure>
+<p><strong>比較：</strong><b class="k">比較</b> 會將目前的模型留在右側。開啟另一套服裝或更換貼圖後，會顯示在左側。兩者會一起旋轉，姿勢、燈光與武器相同。在照片視窗中，<b class="k">兩個模型</b> 可將兩者拍在同一張照片。</p>
+<p><strong>動畫：</strong><b class="k">動畫</b> 可儲存所選的遊戲動作，或模型旋轉一圈。</p>
+<ul><li>GIF：到處都能播放，但只有 256 色。</li><li><b class="k">動態 PNG</b>：保留所有顏色與平滑邊緣，但並非所有程式都能播放。</li><li>影片：沒有透明背景。</li></ul>
+<p><strong>整個 DLC 的照片：</strong>在 DLC 分頁中，<b class="k">服裝照片</b> 會為每套服裝拍照，並製作一張附名稱的總覽圖。</p>
+<figure class="small"><a href="img/zh-TW/texture.webp"><img src="img/zh-TW/texture.webp" width="548" height="812" loading="lazy" alt="儲存前套用在模型上的新貼圖。"></a><figcaption>儲存前套用在模型上的新貼圖。</figcaption></figure>
+<ol><li>點選模型下方的貼圖。</li><li>用 <b class="k">匯出 PNG</b> 或 <b class="k">匯出 DDS</b> 儲存以便編輯。</li><li>用 <b class="k">取代</b> 選擇新貼圖。PNG 或 JPG 會自動轉換。DDS 必須已是遊戲的格式。</li><li>變更會顯示在模型上，但尚未儲存。請按 <b class="k">儲存貼圖</b> 或 <b class="k">捨棄</b>。</li></ol>
+<p><b class="k">全部匯出為 PNG</b> 可一次儲存所有貼圖。</p>
+<ul><li><b class="k">即時編輯</b> 會將貼圖存成 PNG 並持續追蹤：每次在編輯器中儲存該檔案，模型就會更新。按下 <b class="k">儲存貼圖</b> 之前，不會寫入服裝。</li></ul>
+</section><section id="scene"><h2>場景：多位武將同框拍照</h2>
+<p>此分頁最多可放 100 位武將，各有服裝、姿勢、武器與位置。</p>
+<figure><a href="img/zh-TW/scene.webp"><img src="img/zh-TW/scene.webp" width="1440" height="860" loading="lazy" alt="四位武將的場景。"></a><figcaption>四位武將的場景。</figcaption></figure>
+<ol><li>按下 <b class="k">新增武將</b> 並選擇服裝。清單包含 <code>RES</code> 資料夾中 DLC 的服裝與遊戲內的服裝。可依名稱、武將與來源搜尋，或使用 <b class="k">從檔案…</b>。清單以圖片顯示，<b class="k">清單</b> 則改為列表。</li><li>在右側清單中選擇武將，或直接在場景中點選。</li><li>變更姿勢、動作、武器、旋轉、高度與大小。<b class="k">更換服裝</b> 可更換服裝而不改變位置。</li><li>拖曳武將到位置上。<b class="k">排列…</b> 可排成一列、楔形、兩列、弧形或面對面。</li><li>選擇背景與照片比例，再按 <b class="k">儲存照片</b>。</li></ol>
+<ul><li>拖曳背景可旋轉視角，按住右鍵拖曳可平移，滾輪可縮放。按住 Ctrl 時，即使在武將上也會旋轉。<b class="k">置中</b> 可顯示全部武將。</li><li>選項分為三組：<b class="k">背景</b>、<b class="k">光線與天氣</b> 與 <b class="k">拍照</b>。點選即可展開或收合。</li><li>所選武將的選項分為四部分：<b class="k">姿勢</b>、<b class="k">武器</b>、<b class="k">坐騎</b> 與 <b class="k">位置</b>。圓點表示已有武器或坐騎。</li><li><b class="k">燈光</b> 會開啟場景的燈光，與 3D 檢視的燈光各自獨立。</li><li>背景可為透明、單色、你的圖片或遊戲場景。陰影可以關閉。</li><li><b class="k">騎乘動物</b> 可讓武將騎上遊戲、DLC 或檔案中的動物，並使用遊戲的騎乘姿勢。<b class="k">動物的動作</b> 可讓牠站立、行走、奔跑或跳躍，使用遊戲為該類動物準備的動作，騎乘者也會跟著動。</li><li><b class="k">天氣</b> 可加入雨、雪或花瓣，並調整數量。</li><li><b class="k">復原</b> 與 <b class="k">重做</b> 可逐步復原或重做變更，也可使用 Ctrl+Z 與 Ctrl+Y。</li><li><b class="k">已存場景…</b> 可為場景命名並儲存，也可在此開啟、複製或刪除。</li><li>照片與畫面所見相同，但不含編號。場景會自動儲存，下次開啟程式時會還原。</li></ul>
+<figure><a href="img/zh-TW/weather.webp"><img src="img/zh-TW/weather.webp" width="1440" height="860" loading="lazy" alt="雨中騎乘的武將，背景已模糊。"></a><figcaption>雨中騎乘的武將，背景已模糊。</figcaption></figure>
+<p><strong>動畫：</strong><b class="k">播放</b> 會讓所有設定了遊戲動作的武將動起來，天氣也會一起動。<b class="k">動畫…</b> 可存成影片、GIF 或動態 PNG，並可選擇長度、大小，以及視角是否環繞一圈。</p>
+<p><strong>鏡頭路徑：</strong>在 <b class="k">拍照</b> 中調整視角並按 <b class="k">設為起始視角</b>，移動後再按 <b class="k">設為結束視角</b>。<b class="k">預覽路徑</b> 可預覽；在 <b class="k">動畫…</b> 中可選擇由起點到終點，或來回移動。</p>
+<p class="note">每位武將都會占用顯示卡記憶體。若速度變慢，請減少人數。</p>
+<h3>DLC 的所有武將</h3>
+<p><b class="k">從 DLC…</b> 可將在一個或多個 DLC 中有服裝的武將放在一起。</p>
+<figure><a href="img/zh-TW/group.webp"><img src="img/zh-TW/group.webp" width="1440" height="860" loading="lazy" alt="DLC Strikeforce Costumes 1 中的蜀國武將。"></a><figcaption>DLC Strikeforce Costumes 1 中的蜀國武將。</figcaption></figure>
+<ol><li>勾選 DLC。若武將出現在多個 DLC，會使用清單中的第一個。<b class="k">其他控制檔…</b> 可加入不在 <code>RES</code> 中的檔案。</li><li>勾選勢力。旁邊會顯示該勢力有多少位武將擁有服裝，下方列出缺少的武將。可以不加入，或改用遊戲的服裝。</li><li>拍照請選 <b class="k">依勢力分列</b>，要逐一拍攝影片請選 <b class="k">並排，用於影片</b>。</li><li>按 <b class="k">放入場景</b>。</li></ol>
+<ul><li><b class="k">全螢幕</b> 只顯示場景，方便擷取畫面。按 Esc 返回。</li><li><b class="k">拍照</b> 中的 <b class="k">名稱</b> 可顯示或隱藏名稱，照片與影片也會包含名稱。</li><li>要拍攝全部武將的影片，請選 <b class="k">並排，用於影片</b>，再按 <b class="k">動畫…</b>：鏡頭路徑已從一端標記到另一端。</li></ul>
+<p class="note">Xtreme Legends 共有 82 位武將。全部載入需要一些時間，製作影片也是。</p>
+</section><section id="map"><h2>以遊戲場景為背景</h2>
+<p>場景分頁可使用《真・三國無雙７ with 猛將傳》的戰場。資料直接從你的遊戲讀取，除非儲存新貼圖，否則不會更動任何檔案。</p>
+<figure><a href="img/zh-TW/stage.webp"><img src="img/zh-TW/stage.webp" width="1440" height="860" loading="lazy" alt="四位武將站在遊戲場景中。"></a><figcaption>四位武將站在遊戲場景中。</figcaption></figure>
+<ol><li>在 <b class="k">場景</b> 中打開 <b class="k">背景</b>，選擇 <b class="k">遊戲中的場景…</b>。</li><li>依名稱選擇場景。每個場景都以俯視圖顯示。<code>RES</code> 資料夾中 DLC 的場景會標示 DLC。</li><li>按下 <b class="k">選擇位置…</b>，在地圖上點選武將要站的位置。<b class="k">其他位置</b> 會建議其他空曠的位置。</li><li>照一般場景的方式調整視角與武將，再儲存照片。</li></ol>
+<ul><li>武將會站在地面上，斜坡也一樣。若站到物體上方或裡面，可用 <b class="k">高度</b> 修正或拖曳移動。</li><li>同一點有多個樓層時會出現 <b class="k">其他樓層</b>，例如橋上與橋下。</li><li><b class="k">旋轉場景</b> 會讓場景繞著武將旋轉。</li><li><b class="k">時間</b> 會改變天空與光線。<b class="k">場景本身的色彩</b> 使用遊戲為該地點保存的顏色；另有白天、陰天、黃昏與夜晚。<b class="k">霧氣</b> 可調整遠處的霧氣。</li><li><b class="k">植物</b> 與 <b class="k">火焰</b> 會顯示場景中的草、火把、營火與蠟燭，取自遊戲，位置也與遊戲相同。夜晚時，火焰會照亮周圍。按下 <b class="k">播放</b> 就會動起來。</li></ul>
+<figure><a href="img/zh-TW/fire.webp"><img src="img/zh-TW/fire.webp" width="1440" height="860" loading="lazy" alt="夜晚中的遊戲火把。"></a><figcaption>夜晚中的遊戲火把。</figcaption></figure>
+<ul><li><b class="k">背景模糊</b> 讓武將保持清晰，並模糊遠處。</li><li><b class="k">視角不穿牆</b> 會在中間有牆時拉近視角。關閉後可從更遠處觀看。</li><li><b class="k">將場景光線套用到武將</b> 使用場景的陽光。打開 <b class="k">燈光</b> 時會關閉，改用你的燈光。</li></ul>
+<p><strong>場景貼圖：</strong><b class="k">貼圖…</b> 會顯示地面與物件的貼圖。</p>
+<figure class="small"><a href="img/zh-TW/skins.webp"><img src="img/zh-TW/skins.webp" width="860" height="704" loading="lazy" alt="場景的地面貼圖。"></a><figcaption>場景的地面貼圖。</figcaption></figure>
+<ol><li><b class="k">匯出</b> 可將一張存成 PNG，<b class="k">全部匯出</b> 可全部儲存。</li><li>編輯後用 <b class="k">取代…</b> 放回，變更會立即顯示在場景中。</li><li>滿意後按下場景列的 <b class="k">儲存到遊戲</b>。會先備份原始檔案。</li></ol>
+<ul><li><strong>一次更換多張：</strong>用 <b class="k">全部匯出</b> 匯出，編輯圖片但不要更改檔名，再按 <b class="k">從資料夾取代…</b>。沒有變更的圖片會保持原樣。</li><li>名為 <b class="k">遠景地面</b> 的貼圖是遊戲用於遠處地面的圖。更換地面貼圖時，程式會依新顏色自動調整它。你也可以放入自己的圖。</li><li><b class="k">原始貼圖…</b> 可讓場景恢復遊戲原本的樣子。</li></ul>
+<p><strong>分享場景：</strong><b class="k">分享為模組…</b> 會把你更換過的貼圖存成 ZIP。別人可在 <b class="k">模組</b> 分頁用 <b class="k">從 ZIP、7Z 或 RAR 安裝</b> 安裝，也能在那裡停用或移除。</p>
+<p class="note">雲的形狀、水面與時間變化由本程式製作。不會顯示遊戲中的士兵。</p>
+<p class="note">場景功能需要支援 WebGL 2 的顯示卡。</p>
+</section><section id="game"><h2>遊戲資料</h2>
+<p>用於從 <code>LINKDATA</code> 取出或放入檔案。</p>
+<figure><a href="img/zh-TW/game.webp"><img src="img/zh-TW/game.webp" width="1440" height="860" loading="lazy" alt="擷取、取代貼圖與匯入。"></a><figcaption>擷取、取代貼圖與匯入。</figcaption></figure>
+<ul><li><b class="k">擷取</b> 會儲存從第一個到最後一個編號的檔案，也可將貼圖存成 DDS。</li><li><b class="k">預覽第一個檔案</b> 會顯示檔案的模型或貼圖。</li><li><strong>一次更換多張貼圖：</strong><b class="k">選擇 DDS 或 PNG 檔案</b> 接受 <code>0008-114.dds</code> 這類名稱，代表檔案 8、貼圖 114。變更前會先檢查全部。若與該檔案不符，程式可尋找全部相符的檔案。</li><li><b class="k">匯入</b> 會以另一個檔案取代遊戲檔案，可以比原始檔案大。</li><li><strong>備份：</strong>每個被取代的檔案都會保留。<b class="k">還原原始版本</b> 可還原一個，<b class="k">版本</b> 顯示先前版本，<b class="k">全部還原</b> 則全部還原。</li></ul>
+</section><section id="files"><h2>遊戲資料：音訊與壓縮</h2>
+<p>位於 <b class="k">遊戲資料</b> 分頁的 <b class="k">音訊與壓縮</b> 部分。</p>
+<figure><a href="img/zh-TW/files.webp"><img src="img/zh-TW/files.webp" width="1440" height="400" loading="lazy" alt="轉換部分。"></a><figcaption>轉換部分。</figcaption></figure>
+<ol><li>選擇轉換方式：音樂轉為 OGG、KVS 或 BIN，或解壓縮、壓縮遊戲檔案。</li><li>選擇檔案（可一次多個）與輸出資料夾。</li><li>按 <b class="k">轉換</b>。</li></ol>
+<p>循環起點是音樂結束後返回的位置，以取樣數計算：44100 Hz 時，一秒為 44100。</p>
+</section><section id="saves"><h2>存檔</h2>
+<figure><a href="img/zh-TW/saves.webp"><img src="img/zh-TW/saves.webp" width="1440" height="860" loading="lazy" alt="已開啟的存檔。"></a><figcaption>已開啟的存檔。</figcaption></figure>
+<p>按 <b class="k">選擇 save.dat</b>。程式會辨識它屬於哪個版本。</p>
+<ul><li><strong>轉換：</strong>可將存檔在英文版與中文版之間互轉。會寫入新的副本，進度不變。</li><li><strong>編輯：</strong>可變更每位武將的等級、統率、體力、攻擊等數值。<b class="k">最大</b> 會全部設為上限。<b class="k">解鎖所有關卡</b> 會開放所有舞台。最後按 <b class="k">儲存變更</b>。</li><li><strong>日文版：</strong>每個版本使用各自的金鑰。用 <b class="k">從日文版存檔學習</b> 提供任一日文版 <code>save.dat</code>，程式就能學會。</li></ul>
+<p class="note">儲存前請關閉遊戲。檔案的第一個版本會保留為 <code>.bak</code>。</p>
+</section><section id="backups"><h2>各項內容的位置</h2>
+<div class="wide"><table><thead><tr><th>位置</th><th>保存內容</th></tr></thead><tbody><tr><td>遊戲資料夾中的 <code>DLC Tool backups</code></td><td>每次變更前的 <code>LINKDATA</code> 檔案，以及 <code>RES</code> 的副本。</td></tr><tr><td><code>RES</code> 旁的 <code>DLC Tool mods</code></td><td>解除安裝各模組所需的內容。請勿刪除。</td></tr><tr><td><code>RES</code> 或服裝資料夾內的 <code>removed</code></td><td>您刪除或移除之項目的檔案。</td></tr><tr><td><code>.bak</code> 檔案</td><td>每個編輯過的檔案的第一個版本。</td></tr><tr><td>程式旁</td><td><code>settings.json</code>（設定）、<code>save_keys.json</code>（日文版存檔的金鑰）、<code>known_dlcs.json</code>（您加入清單的 DLC）、<code>scenes.json</code>（已存場景）、<code>thumbs</code>（服裝與武器的圖片，可以刪除）與 <code>dlc_tool_error.txt</code>（錯誤）。</td></tr></tbody></table></div>
+</section><section id="problems"><h2>發生問題時</h2>
+<div class="wide"><table><thead><tr><th>狀況</th><th>處理方式</th></tr></thead><tbody><tr><td>遊戲關閉或顯示空白名稱</td><td>檔案曾從 <code>J</code> 或 <code>T</code> 改名為 <code>E</code>。請在 <b class="k">翻譯為英文</b> 修復。</td></tr><tr><td>安裝模組後遊戲關閉</td><td>逐一停用模組，並使用 <b class="k">檢查我的 RES 資料夾</b>。</td></tr><tr><td>我的 DLC 沒有出現在遊戲中</td><td>確認最後的字母符合您的版本，且沒有缺少 <code>D</code> 檔案。</td></tr><tr><td>武器或動物顯示為 ???</td><td>請在將星模式的武器屋領取。</td></tr><tr><td>顯示檔案無法變更</td><td>關閉遊戲後再試一次。</td></tr><tr><td>設定沒有儲存</td><td>將程式移到其他資料夾，例如「文件」。</td></tr><tr><td>看不到 3D 檢視</td><td>瀏覽器停用了 WebGL。請開啟硬體加速。</td></tr><tr><td>發生未預期的錯誤</td><td>會記錄在程式旁的 <code>dlc_tool_error.txt</code>。<b class="k">說明</b> 中的 <b class="k">錯誤報告…</b> 會將它與所需的電腦資訊存成 ZIP，不含您的名稱與資料夾。不會自動傳送：請附加到專案的 GitHub 頁面。</td></tr></tbody></table></div>
+</section>
+</main></div>
+<script>document.querySelector('.langs').addEventListener('click',e=>{const a=e.target.closest('a');if(a)a.hash=location.hash});const L=[...document.querySelectorAll('nav li a')];const O=new IntersectionObserver(E=>E.forEach(e=>{if(e.isIntersecting)L.forEach(a=>a.hash==='#'+e.target.id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))}),{rootMargin:'-10% 0px -80% 0px'});document.querySelectorAll('section').forEach(s=>O.observe(s))</script>
+</body>
+</html>

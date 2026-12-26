@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DW8XL DLC Tool マニュアル</title>
+<link rel="icon" href="icon.ico">
+<style>:root{--bg:#eef1ef;--panel:#fbfcfb;--line:#c3cbc7;--text:#1b2123;--dim:#55605c;--seal:#b3391f;--code:#e1e6e3;--warn:#805800;font:16px/1.6 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#15191b;--panel:#1d2325;--line:#384246;--text:#e9e6dd;--dim:#a3aba9;--seal:#e07a63;--code:#283033;--warn:#e3b04b;color-scheme:dark}}
+:root:lang(ja){font-family:"Segoe UI","Yu Gothic UI","Meiryo",system-ui,sans-serif}:root:lang(zh-TW){font-family:"Segoe UI","Microsoft JhengHei UI","Microsoft JhengHei",system-ui,sans-serif}:root:lang(zh-CN){font-family:"Segoe UI","Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif}
+*{box-sizing:border-box}html{scroll-padding-top:16px}body{margin:0;background:var(--bg);color:var(--text)}
+a{color:inherit;text-decoration-color:var(--seal);text-underline-offset:3px}a:hover{color:var(--seal)}
+header{display:flex;gap:18px;align-items:center;flex-wrap:wrap;padding:22px clamp(16px,4vw,48px);background:var(--panel);border-bottom:1px solid var(--line)}
+header h1{margin:0;font-size:26px;line-height:1.25}header p{margin:2px 0 0}.dim{color:var(--dim);font-size:14px}
+.langs{margin-left:auto;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px}.langs [aria-current]{font-weight:650;text-decoration:none}
+.cols{display:grid;grid-template-columns:250px minmax(0,820px);gap:44px;padding:24px clamp(16px,4vw,48px) 80px}
+nav{position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow:auto;font-size:15px}nav ol{list-style:none;margin:8px 0 0;padding:0}nav a{display:block;padding:5px 10px;border-left:2px solid var(--line);text-decoration:none}nav a[aria-current]{border-color:var(--seal);color:var(--seal);font-weight:600}
+section{padding-bottom:20px;margin-bottom:28px;border-bottom:1px solid var(--line)}section:last-child{border:0}
+h2{font-size:23px;line-height:1.3;margin:0 0 10px}h3{font-size:17px;margin:26px 0 6px}p{margin:8px 0}ul,ol{margin:8px 0;padding-left:24px}li{margin:5px 0}
+code{background:var(--code);border-radius:4px;padding:1px 5px;font:.9em Consolas,"Cascadia Mono",monospace;overflow-wrap:anywhere}
+.k{font-weight:600;border:1px solid var(--line);background:var(--panel);border-radius:4px;padding:0 6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.note{border:1px solid var(--warn);border-radius:6px;padding:10px 14px;background:var(--panel)}
+figure{margin:16px 0}figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px}figure.small img{width:auto;max-width:min(100%,620px)}figcaption{color:var(--dim);font-size:14px;margin-top:6px}
+.wide{overflow-x:auto}table{border-collapse:collapse;width:100%;margin:12px 0}th,td{text-align:left;vertical-align:top;padding:8px 12px 8px 0;border-bottom:1px solid var(--line)}th{color:var(--dim);font-size:14px;font-weight:600}td:first-child{width:32%}
+@media (max-width:860px){.cols{grid-template-columns:minmax(0,1fr);gap:18px}nav{position:static;max-height:none}.langs{margin-left:0}}
+@media print{nav,.langs{display:none}.cols{display:block;padding:0}body,header{background:#fff}figure,tr,.note{break-inside:avoid}h2,h3{break-after:avoid}}
+</style>
+</head>
+<body>
+<header><img src="icon.ico" alt="" width="56" height="56"><div><h1>DW8XL DLC Tool マニュアル</h1><p>Dynasty Warriors 8: Xtreme Legends / Empires（PC）用</p><p class="dim">バージョン 2.0.18 · <a href="https://github.com/Lahrenheit/dw8xl-dlc-tool" rel="noopener noreferrer" target="_blank">GitHub</a></p></div><div class="langs" role="navigation" aria-label="言語"><a href="manual.es.html" lang="es" hreflang="es">Español</a><a href="manual.en.html" lang="en" hreflang="en">English</a><a href="manual.zh-TW.html" lang="zh-TW" hreflang="zh-TW">繁體中文</a><a href="manual.zh-CN.html" lang="zh-CN" hreflang="zh-CN">简体中文</a><a href="manual.ja.html" lang="ja" hreflang="ja" aria-current=page>日本語</a></div></header>
+<div class="cols"><nav aria-label="目次"><strong>目次</strong><ol><li><a href="#start">できることと開き方</a></li><li><a href="#window">ウィンドウ</a></li><li><a href="#first">はじめに行うこと</a></li><li><a href="#mods">MOD：ほかの人のDLCを入れる</a></li><li><a href="#dlc">DLC：作成と編集</a></li><li><a href="#translate">英語に翻訳</a></li><li><a href="#costumes">衣装：ゲーム内の一覧</a></li><li><a href="#viewer">3D表示とテクスチャ</a></li><li><a href="#scene">シーン：複数の武将を1枚に</a></li><li><a href="#map">ゲームのステージを背景にする</a></li><li><a href="#game">ゲームデータ</a></li><li><a href="#files">ゲームデータ：音声と圧縮</a></li><li><a href="#saves">セーブデータ</a></li><li><a href="#backups">保存場所</a></li><li><a href="#problems">困ったときは</a></li></ol></nav>
+<main>
+<section id="start"><h2>できることと開き方</h2>
+<p>DW8XL DLC Tool は、非公式DLC（衣装、音楽、壁紙、武器、動物）を作成、導入、修正するツールです。日本語版や中国語版のDLCを英語に変換したり、テクスチャの変更やセーブデータの編集もできます。ゲーム本体やDLCは含まれていません。</p>
+<ol><li>ZIPをすべて、自分のフォルダー（「ドキュメント」など）に展開します。Program Files には置かないでください。Windowsの制限で設定を保存できません。</li><li><code>DW8XL DLC Tool.bat</code> を開きます。自分でビルドした場合は <code>.exe</code> を開きます。EdgeまたはChromeのウィンドウで開きます。インストールは不要で、オフラインでも使えます。</li><li>ウィンドウを閉じると、数分後にプログラムも終了します。</li></ol>
+<p class="note">Windows 10または11が必要です。ゲームのファイルを変える前に、ゲームを終了してください。</p>
+<h3>新しいバージョンへの更新</h3>
+<p>プログラムを終了し、新しいZIPを同じ場所に展開してフォルダーに上書きします。設定はそのまま残ります。新しいバージョンがあるかどうかは、<b class="k">情報</b> を開いて <b class="k">新しいバージョンを確認</b> を押すと確認できます。同じ場所で <b class="k">起動時に新しいバージョンを確認する</b> をオンにもできます（最初はオフ）。それ以外にインターネットは使いません。</p>
+</section><section id="window"><h2>ウィンドウ</h2>
+<figure><a href="img/ja/dlc.webp"><img src="img/ja/dlc.webp" width="1440" height="860" loading="lazy" alt="衣装を選んだDLCタブ。右側が3D表示です。"></a><figcaption>衣装を選んだDLCタブ。右側が3D表示です。</figcaption></figure>
+<ul><li><strong>タブ：</strong>1つのタブが1つの作業を受け持ちます。このマニュアルにはタブごとの章があります。</li><li><strong>言語とテーマ：</strong>右上にあります。5つの言語と、ライト、ダーク、システムのテーマが選べます。</li><li><b class="k">ヘルプ</b><strong>：</strong><b class="k">チュートリアル</b>（4ステップ）、<b class="k">マニュアル</b>（今いるタブの章で開きます）、<b class="k">情報</b>（バージョン、日付、プロジェクトのリンク）のメニューです。</li><li><strong>ゲームのフォルダー：</strong>右端のボタンです。使用中のフォルダーを表示し、変更もできます。</li></ul>
+<h3>ファイルとフォルダーの選択</h3>
+<p>ファイルを選ぶ画面はWindowsのものではなく、このツールのものです。上の欄にパスを貼り付けて <b class="k">移動</b> を押すか、<b class="k">ドライブ</b> でドライブを表示します。作業ごとに最後のフォルダーを覚えています。</p>
+</section><section id="first"><h2>はじめに行うこと</h2>
+<ol><li>ゲームのフォルダーを選びます。<code>LINKDATA.IDX</code> があるフォルダーです。</li><li><b class="k">MOD</b> タブで <b class="k">RESをコピー</b> を押します。コピーがあれば、問題が起きても元に戻せます。</li><li>下から、行いたい作業を探します。</li></ol>
+<h3>よく出てくる用語</h3>
+<div class="wide"><table><thead><tr><th>用語</th><th>説明</th></tr></thead><tbody><tr><td><code>RES</code> フォルダー</td><td>ゲームがDLCを置く場所です。</td></tr><tr><td>制御ファイル</td><td>DLCの内容の一覧です。例：<code>316880E.bin</code>。数字がIDです。</td></tr><tr><td><code>D</code> ファイル</td><td>各項目のデータ（モデル、音楽、画像）です。例：<code>D12824E.bin</code>。</td></tr><tr><td>最後の文字</td><td>言語です。<code>E</code> は英語（フランス語とドイツ語を含む）、<code>J</code> は日本語、<code>T</code> は中国語。ゲームは自分の言語だけを読みます。</td></tr><tr><td><code>LINKDATA</code></td><td>元のゲームのデータが入った大きなファイルです。</td></tr><tr><td>RIGB</td><td>衣装の布と髪を動かすファイルです。</td></tr></tbody></table></div>
+</section><section id="mods"><h2>MOD：ほかの人のDLCを入れる</h2>
+<figure><a href="img/ja/mods.webp"><img src="img/ja/mods.webp" width="1440" height="560" loading="lazy" alt="導入済みのMOD。最後のものはオフです。"></a><figcaption>導入済みのMOD。最後のものはオフです。</figcaption></figure>
+<h3>導入</h3>
+<ol><li><b class="k">フォルダーからインストール</b> を押してMODのフォルダーを選ぶか、<b class="k">ZIP・7Z・RARからインストール</b> を押します。</li><li>内容、足りないファイル、競合を確認します。この時点では何も変わっていません。</li><li><b class="k">インストール</b> を押します。MODが日本語版や中国語版なら、英語への変換を案内します。</li></ol>
+<figure class="small"><a href="img/ja/install.webp"><img src="img/ja/install.webp" width="720" height="350" loading="lazy" alt="ほかのMODと競合するMODを入れる前の確認画面。"></a><figcaption>ほかのMODと競合するMODを入れる前の確認画面。</figcaption></figure>
+<div class="wide"><table><thead><tr><th>表示</th><th>意味</th></tr></thead><tbody><tr><td><b class="k">競合</b></td><td><code>RES</code> にある別のDLCが同じ番号を使っています。<b class="k">空き番号でインストール</b> で、競合する衣装を空き番号に移します。音楽、武器、壁紙は移りません。</td></tr><tr><td><b class="k">競合の可能性</b></td><td><code>RES</code> にない既知のDLCの番号を使っています。今は使えますが、あとでそのDLCを入れると競合します。</td></tr><tr><td><b class="k">置き換え</b></td><td>既存のファイルが置き換わります。元のファイルは保管され、アンインストールすると戻ります。</td></tr><tr><td><b class="k">失敗の恐れ</b></td><td>ファイルが足りないか、壊れています。</td></tr><tr><td><b class="k">要修復</b></td><td>別の言語のファイルか、名前だけ変えたファイルです。<b class="k">英語に翻訳</b> で直します。</td></tr></tbody></table></div>
+<p class="note">Windowsで7ZやRARを開けないときは、7-Zipで展開してからフォルダーを選んでください。</p>
+<h3>オフとアンインストール</h3>
+<ul><li><b class="k">オフにする</b> はMODを <code>RES</code> から外し、ファイルは保管します。<b class="k">オンにする</b> で元に戻ります。ゲームに問題が出たら、1つずつオフにして原因を探してください。</li><li><b class="k">アンインストール</b> はMODを外し、置き換えたファイルを元に戻します。</li><li>手作業でコピーしたMODは、もう一度導入し、すでに <code>RES</code> にあるファイルについての項目にチェックを入れてください。あとでアンインストールできます。</li></ul>
+<h3>RESの点検とコピー</h3>
+<ul><li><b class="k">RESフォルダーを点検</b> は、競合、足りないファイル、ゲームが読まない名前を探します。何も変更しません。</li><li><b class="k">RESをコピー</b> は全体のコピーを作ります。コピーの一覧の <b class="k">戻す</b> で戻し（先に現在の内容をコピーします）、<b class="k">削除</b> で完全に削除します。</li></ul>
+<h3>テクスチャを変えたステージ</h3>
+<p>ステージのMODも、同じようにZIPからインストールします。ゲーム内のテクスチャを変え、元のものは保存します。2つのMODが同じテクスチャを変える場合は、最後のものが表示されます。<b class="k">アンインストール</b> で前の状態に戻ります。</p>
+</section><section id="dlc"><h2>DLC：作成と編集</h2>
+<h3>制御ファイルを開く</h3>
+<p>言語を選んで一覧を絞り、ファイルを選びます。行を押すと、モデルや壁紙が表示されるか、音楽が流れます。見つかった問題は上に出ます。戦闘、ステージ、装備などほかの種類も表示しますが、新しく追加することはできません。</p>
+<h3>新しいDLCを作る</h3>
+<figure class="small"><a href="img/ja/newfile.webp"><img src="img/ja/newfile.webp" width="720" height="254" loading="lazy" alt="IDは入力中に確認されます。"></a><figcaption>IDは入力中に確認されます。</figcaption></figure>
+<ol><li><b class="k">新しい制御ファイル</b> を押します。</li><li>ゲームの言語を選びます。英語版は <code>E</code> です。</li><li>提案されたIDをそのまま使うか、別の6桁の数字を入力します。<b class="k">次の空きID</b> で空いているIDを探します。</li><li><b class="k">作成</b> を押します。</li></ol>
+<h3>衣装を追加する</h3>
+<figure class="small"><a href="img/ja/costume.webp"><img src="img/ja/costume.webp" width="720" height="414" loading="lazy" alt="使用中と予約済みの番号は選べません。"></a><figcaption>使用中と予約済みの番号は選べません。</figcaption></figure>
+<ol><li>DLCを開いて <b class="k">衣装を追加</b> を押します。</li><li>武将と番号（9～48）を選びます。Xtreme Legendsの5人は25～48です。</li><li>名前を入力します。39文字までが安全で、上限は63です。漢字とかなは1文字で2つ分です。</li><li>データファイル（モデル）とRIGBを選びます。RIGBがないときは、最も多いものを使います。</li><li><b class="k">衣装を追加</b> を押します。すぐに <code>RES</code> に保存されます。</li></ol>
+<h3>複数の衣装を追加する</h3>
+<figure><a href="img/ja/many.webp"><img src="img/ja/many.webp" width="1000" height="402" loading="lazy" alt="追加する前の、フォルダー内の衣装の一覧。"></a><figcaption>追加する前の、フォルダー内の衣装の一覧。</figcaption></figure>
+<ol><li><b class="k">複数の衣装を追加</b> を押してフォルダーを選びます。サブフォルダーも探します。</li><li>一覧を確認します。武将と名前はファイル名から、番号は空き番号から付いています。不要なものはチェックを外します。</li><li><b class="k">衣装を追加</b> を押します。まとめて追加され、元に戻すときもまとめて戻ります。</li></ol>
+<p>モデルにRIGBがないときは、<code>RES</code> で最も多いものを使います。ほとんどの衣装が同じものを使っています。</p>
+<h3>音楽を追加する</h3>
+<figure class="small"><a href="img/ja/music.webp"><img src="img/ja/music.webp" width="720" height="450" loading="lazy" alt="番号と位置は、空いているものの一覧から選びます。"></a><figcaption>番号と位置は、空いているものの一覧から選びます。</figcaption></figure>
+<p><b class="k">音楽を追加</b> を押し、番号と一覧の位置を選び、名前を入力してファイルを選びます。BIN、OGG、KVSが使えます。変換は自動です。<b class="k">試聴</b> で追加前に聴けます。</p>
+<h3>壁紙を追加する</h3>
+<p><b class="k">壁紙を追加</b> は、PNGやJPGから壁紙を作ります。1280 × 720の画像が最適です。武将1人につき1枚で、最初の77人が対象です。</p>
+<h3>武器や動物を追加する</h3>
+<ol><li><b class="k">武器・動物を追加</b> を押し、もとにする既存のものを選びます。<code>RES</code> にないときは、別のDLCの制御ファイルを選びます。</li><li>番号と名前を選びます。別のモデルやアイコンも使えます。空欄なら、もとのものをコピーします。</li><li>ゲームでは、将星モードの武器屋の「DLC取得」で受け取ります。それまでギャラリーでは ??? と表示されます。</li></ol>
+<p class="note">種類、技、強さは、選んだ武器と同じです。もとにできるのはモデルが1つの武器だけです。これらの新しい番号は、まだゲームで試していません。</p>
+<h3>登録済みの項目を変える</h3>
+<ul><li><b class="k">元に戻す</b> は、このDLCの最後の変更をファイルごと元に戻します。プログラムを閉じるまで、20回分まで戻せます。</li><li><b class="k">名前</b> は名前を編集します。<code>E</code> ファイルには英語、フランス語、ドイツ語の3つがあります。</li><li><b class="k">番号</b> は衣装の武将や番号を、ファイルごと変えます。</li><li><b class="k">削除</b> はDLCから外します。ファイルは <code>RES</code> の中の <code>removed</code> フォルダーに残ります。</li><li><b class="k">別のDLCから追加</b> は、同じ言語の別のファイルから、足りない項目を取り込みます。競合する衣装と音楽には空き番号が付き、それ以外の競合する項目は取り込みません。</li><li><b class="k">サイズを修正</b> は、記録されたサイズとファイルが合わないときに表示されます。</li><li><b class="k">ZIPで書き出す</b> は、DLCとファイルを共有用にまとめます。名前、作者、説明を付けると、導入するときに表示されます。<b class="k">MOD</b> タブから導入できます。</li></ul>
+<h3>衣装の枠</h3>
+<figure><a href="img/ja/slots.webp"><img src="img/ja/slots.webp" width="1440" height="860" loading="lazy" alt="1人の武将の枠：空き、使用中、予約済み。"></a><figcaption>1人の武将の枠：空き、使用中、予約済み。</figcaption></figure>
+<p><b class="k">衣装の枠</b> は、全武将の全番号を表示します。名前、武将、番号、状態で絞り込み、空いている枠に直接衣装を追加できます。</p>
+<ul><li><strong>予約済み：</strong>公式DLCや既知のパックが使う番号です（<code>RES</code> になくても）。このツールでは選べないため、ほかの人のDLCと競合しません。</li><li><strong>重複：</strong>2つのDLCが同じ番号を使っています。<b class="k">番号</b> で直します。</li></ul>
+<p><b class="k">既知のDLC</b> は、番号を避けるDLCの一覧を表示します。足りないものがあれば、<b class="k">制御ファイルを追加</b> を押して制御ファイルを選びます。</p>
+</section><section id="translate"><h2>英語に翻訳</h2>
+<p>ファイル名の最後の文字を <code>J</code> や <code>T</code> から <code>E</code> に変えるだけでは足りません。英語のファイルは1項目に名前が3つ、ほかは1つだからです。そのためゲームが落ちたり、名前が空になったりします。この機能は <b class="k">DLC</b> タブの <b class="k">英語に翻訳</b> にあり、ファイルを正しく変換します。</p>
+<figure><a href="img/ja/translate.webp"><img src="img/ja/translate.webp" width="1440" height="860" loading="lazy" alt="それぞれの名前の訳と、その出典。"></a><figcaption>それぞれの名前の訳と、その出典。</figcaption></figure>
+<ol><li><b class="k">JまたはTファイルを選ぶ</b> を押します。</li><li>名前を確認します。<b class="k">翻訳が必要</b> と表示されたものは入力が必要です。</li><li><b class="k">英語ファイルを作成</b> を押します。データファイルもコピーされます。</li></ol>
+<p>すでに名前を変えたファイルも、そのまま選んで <b class="k">ファイルを修復</b> を押してください。</p>
+<p>翻訳には、内蔵の名前の一覧と、<code>RES</code> にある英語のDLCを使います。インターネットでは翻訳しません。</p>
+</section><section id="costumes"><h2>衣装：ゲーム内の一覧</h2>
+<p>このタブが変えるのはDLCではなく、ゲーム内部の一覧です。武将1人につき48枠あります。ファイル0、8383、8384はXtreme Legendsのものです。48という上限はゲームによるものです。49番の衣装の内部番号は、次の武将の25番と同じになります。</p>
+<figure><a href="img/ja/costumes.webp"><img src="img/ja/costumes.webp" width="1440" height="860" loading="lazy" alt="1人の武将の衣装。"></a><figcaption>1人の武将の衣装。</figcaption></figure>
+<ol><li><b class="k">ゲームから開く</b> を押します。</li><li>武将を選び、衣装を押すと表示されます。</li><li>空いている枠で <b class="k">追加</b> を押し、モデルを選びます。</li></ol>
+<ul><li><b class="k">編集</b> では、衣装の入れ替え、移動、名前の変更、取り外しと、RIGBのオン・オフができます。元からある衣装は、入れ替えと移動だけです。</li><li><strong>ライブラリ：</strong>49以降の衣装を保管します。<b class="k">ゲームで使う</b> で枠に入れます。</li><li><b class="k">DLCの制御ファイルから名前を取得</b> は、足りない名前を補います。</li><li><b class="k">詳細</b> では、ゲームではなくリストのコピーで作業できます。<code>0.data</code>、<code>8383.data</code>、<code>8384.data</code> があるフォルダーを使います。</li></ul>
+<p class="note">一覧をゲームから開いた場合、変更はそのつどゲームに保存されます。元の一覧はバックアップにあります。</p>
+</section><section id="viewer"><h2>3D表示とテクスチャ</h2>
+<p>ドラッグで回転、ホイールで拡大縮小、右ボタンのドラッグで移動します。<b class="k">中央</b> で中央に戻します。<b class="k">表示</b> メニューで、自動で回したり、テクスチャや線の表示を切り替えたりできます。</p>
+<figure class="small"><a href="img/ja/pose.webp"><img src="img/ja/pose.webp" width="548" height="812" loading="lazy" alt="「構え」のポーズで表示した衣装。"></a><figcaption>「構え」のポーズで表示した衣装。</figcaption></figure>
+<p><strong>ポーズ：</strong><b class="k">ポーズ</b> で姿勢を変えます。構え、くつろぎ、歩き、走り、防御、ジャンプなど、ゲームのポーズです。「立ち」はツールのものです。ゲームのポーズは、ゲームのフォルダーを選ぶと使えます。ゆったりした服や長い髪は体についていきますが、ゲームのようには垂れません。変わるのは表示だけで、衣装はそのままです。</p>
+<figure class="small"><a href="img/ja/motion.webp"><img src="img/ja/motion.webp" width="548" height="812" loading="lazy" alt="途中で止めたゲームのモーション。"></a><figcaption>途中で止めたゲームのモーション。</figcaption></figure>
+<p><strong>ゲームのモーション：</strong>インストールしたゲームから読み込むので、先にゲームのフォルダーを選んでください。何も変更しません。Xtreme Legends で使えます。</p>
+<ul><li><b class="k">武将の戦闘の構え</b>：衣装の武将が武器を持ったときの構えです。</li><li><b class="k">モーションを選ぶ…</b>：モデルの下に操作バーが開きます。武将、種類、モーションを名前で選びます。</li><li><b class="k">再生</b> で動きます。スライダーで好きな瞬間に止められ、<b class="k">写真</b> でその瞬間の写真を撮れます。</li><li>体と手が動き、固有のモーションでは表情も動きます。布の揺れは表示されません。</li></ul>
+<figure class="small"><a href="img/ja/lights.webp"><img src="img/ja/lights.webp" width="548" height="812" loading="lazy" alt="色の違う2つのライトを当てた衣装。"></a><figcaption>色の違う2つのライトを当てた衣装。</figcaption></figure>
+<p><strong>ライト：</strong><b class="k">ライト</b> でモデルを照らし、テクスチャと凹凸の見え方を確認できます。</p>
+<ul><li>ライトは番号付きの丸で表示されます。ドラッグで動かします。マウスホイール、または <b class="k">手前へ</b> と <b class="k">奥へ</b> で、手前やモデルの後ろへ動かせます。</li><li><b class="k">ライトを追加</b> で6つまで増やせます。色と強さは別々に変えられます。</li><li><b class="k">用意されたライト…</b> には、ライト1つ、スタジオ、後ろから、2色の組み合わせがあります。</li><li><b class="k">環境光</b> は影を明るくし、<b class="k">つや</b> は反射を変えます。</li><li><b class="k">テクスチャの凹凸</b> は、衣装に凹凸のテクスチャがあれば使います。</li><li><b class="k">ライトもモデルと一緒に回す</b>：オフのときは、モデルを回してもライトは動きません。</li><li>写真にもこのライトが使われます。これはプレビューで、ゲームの照明とは異なります。</li></ul>
+<p><strong>画質：</strong><b class="k">画質</b> で3つの設定が開きます。変わるのは表示と写真だけで、ファイルは変わりません。</p>
+<ul><li><b class="k">アンチエイリアス</b>：輪郭を滑らかにします。いちばん上の設定は2倍の大きさで描くので、性能の高いグラフィックボードが必要です。</li><li><b class="k">異方性</b>：斜めから見たテクスチャもはっきり表示します。</li><li><b class="k">シャープさ</b>：テクスチャの細かい部分を強調します。</li></ul>
+<figure class="small"><a href="img/ja/photo.webp"><img src="img/ja/photo.webp" width="860" height="598" loading="lazy" alt="写真のウィンドウ。背景は透明です。"></a><figcaption>写真のウィンドウ。背景は透明です。</figcaption></figure>
+<p><strong>写真：</strong><b class="k">写真</b> で、いま見ている衣装、ポーズ、角度、テクスチャのまま、モデルをPNG画像に保存します。</p>
+<ul><li><strong>背景：</strong><b class="k">透明</b> か <b class="k">単色</b>。すぐ使える色が6つあり、横の四角でほかの色も選べます。プレビューの灰色の市松模様は透明な部分を示すもので、写真には写りません。</li><li><b class="k">構図</b>：切り抜いたモデル、正方形に収めたモデル、ウィンドウの表示どおりの3種類です。</li><li><b class="k">長い方の辺</b>：1024、2048、4096ピクセル。</li><li>写真をドラッグするとモデルが回ります。</li><li><b class="k">PNGを保存</b> で保存します。同じ名前の写真があるときは、新しいほうに番号が付きます。<b class="k">写真をコピー</b> でコピーして、ほかのアプリに貼り付けられます。貼り付け先で背景が透明になるかは、そのアプリによります。</li></ul>
+<figure class="small"><a href="img/ja/faces.webp"><img src="img/ja/faces.webp" width="548" height="812" loading="lazy" alt="衣装に付けたゲームの表情。"></a><figcaption>衣装に付けたゲームの表情。</figcaption></figure>
+<p><strong>表情：</strong><b class="k">表情</b> で、その武将がゲームで見せる表情が表示されます。武将ごとの固有モーションから探し、違いの大きいものを選びます。作り出した表情はありません。Xtreme Legends と、ゲームのフォルダーの指定が必要です。</p>
+<ul><li>画像を押すと付きます。最初の画像で外れます。</li><li><b class="k">誰の表情か</b>：ほかの武将の表情も使えます。</li><li><b class="k">強さ</b>：表情を弱めます。最大でゲームと同じになります。</li><li>武将の固有モーションには、もともと表情が付いています。<b class="k">シーン</b> タブでは、武将ごとに表情を選べます。</li></ul>
+<figure class="small"><a href="img/ja/weapon.webp"><img src="img/ja/weapon.webp" width="548" height="812" loading="lazy" alt="武器を持たせた衣装。"></a><figcaption>武器を持たせた衣装。</figcaption></figure>
+<figure class="small"><a href="img/ja/arms.webp"><img src="img/ja/arms.webp" width="860" height="682" loading="lazy" alt="ゲームの武器を選ぶ画面。"></a><figcaption>ゲームの武器を選ぶ画面。</figcaption></figure>
+<p><strong>武器：</strong><b class="k">武器</b> で武将に武器を持たせます。<b class="k">選ぶ…</b> で、ゲームの武器と <code>RES</code> フォルダーにあるDLCの武器が画像付きで表示されます。名前や種類で探せ、<b class="k">ファイルから…</b> でほかのファイルも使えます。右手、左手、両手も選べます。ゲームの武器は、それを使う武将と同じ持ち方になり、対の武器は両手に1つずつ持ちます。</p>
+<figure class="small"><a href="img/ja/compare.webp"><img src="img/ja/compare.webp" width="548" height="812" loading="lazy" alt="同じポーズとライトで並べた2着の衣装。"></a><figcaption>同じポーズとライトで並べた2着の衣装。</figcaption></figure>
+<p><strong>比較：</strong><b class="k">比較</b> で、いまのモデルを右に残します。別の衣装を開くか、テクスチャを変えると、左に表示されます。ポーズ、ライト、武器は共通で、一緒に回ります。写真のウィンドウの <b class="k">2つのモデル</b> で、2つを1枚に撮れます。</p>
+<p><strong>アニメーション：</strong><b class="k">アニメーション</b> で、選んだゲームのモーションか、モデルの1回転を保存します。</p>
+<ul><li>GIF：どこでも再生できますが、256色です。</li><li><b class="k">動くPNG</b>：全色で輪郭も滑らかですが、再生できないアプリもあります。</li><li>動画：背景は透明にできません。</li></ul>
+<p><strong>DLC全体の写真：</strong>DLCタブの <b class="k">衣装の写真</b> で、衣装を1着ずつ撮り、名前付きの1枚の画像にまとめます。</p>
+<figure class="small"><a href="img/ja/texture.webp"><img src="img/ja/texture.webp" width="548" height="812" loading="lazy" alt="保存前に、モデルに貼った新しいテクスチャ。"></a><figcaption>保存前に、モデルに貼った新しいテクスチャ。</figcaption></figure>
+<ol><li>モデルの下にあるテクスチャを押します。</li><li><b class="k">PNGを書き出す</b> か <b class="k">DDSを書き出す</b> で保存し、編集します。</li><li><b class="k">置き換える</b> で新しいものを選びます。PNGやJPGは自動で変換されます。DDSはゲームと同じ形式である必要があります。</li><li>変更はモデルに表示されますが、まだ保存されていません。<b class="k">テクスチャを保存</b> か <b class="k">破棄</b> を押します。</li></ol>
+<p><b class="k">すべてPNGで書き出す</b> は、すべてのテクスチャをまとめて保存します。</p>
+<ul><li><b class="k">ライブ編集</b> はテクスチャをPNGに保存し、変更を見守ります。編集ソフトで保存するたびにモデルが更新されます。<b class="k">テクスチャを保存</b> を押すまで衣装には保存されません。</li></ul>
+</section><section id="scene"><h2>シーン：複数の武将を1枚に</h2>
+<p>このタブでは、武将を100人まで並べ、それぞれの衣装、ポーズ、武器、位置を決められます。</p>
+<figure><a href="img/ja/scene.webp"><img src="img/ja/scene.webp" width="1440" height="860" loading="lazy" alt="4人の武将のシーン。"></a><figcaption>4人の武将のシーン。</figcaption></figure>
+<ol><li><b class="k">武将を追加</b> を押して衣装を選びます。一覧には <code>RES</code> フォルダーのDLCとゲームの衣装があります。名前、武将、元で絞り込めます。<b class="k">ファイルから…</b> も使えます。画像で表示されます。<b class="k">リスト</b> にすると一覧になります。</li><li>右の一覧か、シーンの中の武将を押して選びます。</li><li>ポーズ、モーション、武器、向き、高さ、大きさを変えます。<b class="k">衣装を変える</b> で、位置を変えずに衣装を変えられます。</li><li>ドラッグして配置します。<b class="k">並べる…</b> で、横一列、くさび形、2列、弓なり、向かい合わせに並べられます。</li><li>背景と写真の形を選び、<b class="k">写真を保存</b> を押します。</li></ol>
+<ul><li>背景のドラッグで視点が回り、右ボタンのドラッグで移動、ホイールで拡大縮小します。Ctrlを押すと、武将の上でも視点が回ります。<b class="k">中央</b> で全員が入ります。</li><li>設定は <b class="k">背景</b>、<b class="k">光と天気</b>、<b class="k">写真</b> の3つに分かれています。クリックで開閉します。</li><li>選んだ武将の設定は <b class="k">ポーズ</b>、<b class="k">武器</b>、<b class="k">乗り物</b>、<b class="k">配置</b> の4つに分かれています。点は、武器や乗り物があることを示します。</li><li><b class="k">ライト</b> でシーンのライトが開きます。3D表示のライトとは別です。</li><li>背景は透明、単色、好きな画像、ゲームのステージから選べます。影は消せます。</li><li><b class="k">乗る動物</b> で、ゲーム、DLC、ファイルの動物に乗せられます。ゲームの騎乗ポーズになります。<b class="k">動物の動き</b> で、立つ、歩く、走る、ジャンプを選べます。その種類の動物のためにゲームが持つモーションを使い、乗り手も合わせて動きます。</li><li><b class="k">天気</b> で雨、雪、花びらを加えられます。量も変えられます。</li><li><b class="k">元に戻す</b> と <b class="k">やり直す</b> で、変更を1つずつ戻したり、やり直したりできます。Ctrl+ZとCtrl+Yも使えます。</li><li><b class="k">保存したシーン…</b> で、シーンに名前を付けて保存します。開く、複製する、削除するのもここです。</li><li>写真は見えているとおりに撮れますが、番号は写りません。シーンは自動で保存され、次に開いたときに戻ります。</li></ul>
+<figure><a href="img/ja/weather.webp"><img src="img/ja/weather.webp" width="1440" height="860" loading="lazy" alt="雨の中で騎乗する武将。背景はぼかしています。"></a><figcaption>雨の中で騎乗する武将。背景はぼかしています。</figcaption></figure>
+<p><strong>アニメーション：</strong><b class="k">再生</b> で、ゲームのモーションを選んだ武将と天気が動きます。<b class="k">アニメーション…</b> で、動画、GIF、動くPNGとして保存できます。長さ、大きさ、カメラを一周させるかどうかを選べます。</p>
+<p><strong>カメラの動き：</strong><b class="k">写真</b> で視点を決めて <b class="k">ここを最初の視点にする</b> を押し、動かして <b class="k">ここを最後の視点にする</b> を押します。<b class="k">動きを試す</b> で確認でき、<b class="k">アニメーション…</b> で、片道か往復かを選べます。</p>
+<p class="note">武将ごとにグラフィックボードのメモリーを使います。遅いときは人数を減らしてください。</p>
+<h3>DLCの武将をすべて並べる</h3>
+<p><b class="k">DLCから…</b> で、1つ以上のDLCに衣装がある武将をまとめて置けます。</p>
+<figure><a href="img/ja/group.webp"><img src="img/ja/group.webp" width="1440" height="860" loading="lazy" alt="DLC「Strikeforce Costumes 1」の蜀の武将。"></a><figcaption>DLC「Strikeforce Costumes 1」の蜀の武将。</figcaption></figure>
+<ol><li>DLCを選びます。同じ武将が複数にあるときは、一覧で先にあるものを使います。<b class="k">別の制御ファイル…</b> で、<code>RES</code> にないものも加えられます。</li><li>勢力を選びます。横に衣装のある武将の数、下に足りない武将が表示されます。入れないか、ゲームの衣装で入れるかを選べます。</li><li>写真なら <b class="k">勢力ごとに列で</b>、順番に撮影する動画なら <b class="k">横一列、動画用</b> を選びます。</li><li><b class="k">シーンに置く</b> を押します。</li></ol>
+<ul><li><b class="k">全画面</b> でシーンだけを表示し、画面を撮影できます。Escで戻ります。</li><li><b class="k">写真</b> の <b class="k">名前</b> で名前の表示を切り替えます。写真や動画にも入ります。</li><li>全員の動画を作るには、<b class="k">横一列、動画用</b> を選び、<b class="k">アニメーション…</b> を押します。カメラの動きは端から端まで設定済みです。</li></ul>
+<p class="note">Xtreme Legends の武将は82人です。全員だと読み込みにも動画にも時間がかかります。</p>
+</section><section id="map"><h2>ゲームのステージを背景にする</h2>
+<p>シーンの舞台に『真・三國無双７ with 猛将伝』の戦場を使えます。ゲームから読み込みます。新しいテクスチャを保存しない限り、何も変わりません。</p>
+<figure><a href="img/ja/stage.webp"><img src="img/ja/stage.webp" width="1440" height="860" loading="lazy" alt="ゲームのステージに立つ4人の武将。"></a><figcaption>ゲームのステージに立つ4人の武将。</figcaption></figure>
+<ol><li><b class="k">シーン</b> で <b class="k">背景</b> を開き、<b class="k">ゲームのステージ…</b> を選びます。</li><li>名前でステージを選びます。それぞれ真上から見た図で表示されます。<code>RES</code> フォルダーにあるDLCのステージには、DLCの印が付きます。</li><li><b class="k">場所を選ぶ…</b> を押し、武将を立たせる場所を地図の上でクリックします。<b class="k">別の場所</b> は別の開けた場所を提案します。</li><li>いつものシーンと同じように視点と武将を整え、写真を保存します。</li></ol>
+<ul><li>武将は坂でも地面に立ちます。物の上や中に入ったときは、<b class="k">高さ</b> で直すか、ドラッグで動かします。</li><li>橋の上と下のように、その場所に床が複数あるときは <b class="k">別の階</b> が出ます。</li><li><b class="k">ステージの回転</b> で、武将たちを中心にステージが回ります。</li><li><b class="k">時間帯</b> で空と光を変えます。<b class="k">ステージの色</b> は、ゲームがその場所のために持つ色を使います。昼、曇り、夕方、夜もあります。<b class="k">霧</b> で遠くの霧を調整します。</li><li><b class="k">植物</b> と <b class="k">炎</b> で、ステージの草、たいまつ、たき火、ろうそくを表示します。ゲームから取り出したもので、場所もゲームと同じです。夜は炎がまわりを照らします。<b class="k">再生</b> で動きます。</li></ul>
+<figure><a href="img/ja/fire.webp"><img src="img/ja/fire.webp" width="1440" height="860" loading="lazy" alt="夜のステージのたいまつ。"></a><figcaption>夜のステージのたいまつ。</figcaption></figure>
+<ul><li><b class="k">背景をぼかす</b> は、武将をくっきり残して遠くをぼかします。</li><li><b class="k">カメラが壁で止まる</b> は、間に壁があるとカメラを近づけます。もっと遠くから見たいときはオフにします。</li><li><b class="k">ステージの光を武将に当てる</b> はステージの太陽の光を使います。<b class="k">ライト</b> を開くとオフになり、自分のライトに切り替わります。</li></ul>
+<p><strong>ステージのテクスチャ：</strong><b class="k">テクスチャ…</b> で、地面と物のテクスチャを表示します。</p>
+<figure class="small"><a href="img/ja/skins.webp"><img src="img/ja/skins.webp" width="860" height="758" loading="lazy" alt="ステージの地面のテクスチャ。"></a><figcaption>ステージの地面のテクスチャ。</figcaption></figure>
+<ol><li><b class="k">書き出す</b> で1枚をPNGに、<b class="k">これらをすべて書き出す</b> ですべてを保存します。</li><li>編集したら <b class="k">差し替え…</b> で戻します。変更はすぐステージに反映されます。</li><li>よければ、ステージのバーの <b class="k">ゲームに保存</b> を押します。元のファイルは先にバックアップされます。</li></ol>
+<ul><li><strong>まとめて差し替え：</strong><b class="k">これらをすべて書き出す</b> で書き出し、名前を変えずに編集して、<b class="k">フォルダーから差し替え…</b> を押します。変更していないものはそのままです。</li><li><b class="k">遠くから見た地面</b> は、ゲームが遠くの地面に使うテクスチャです。地面のテクスチャを変えると、プログラムが新しい色に合わせます。自分の画像も使えます。</li><li><b class="k">元のテクスチャ…</b> で、ステージをゲーム本来の状態に戻します。</li></ul>
+<p><strong>ステージの共有：</strong><b class="k">MODとして共有…</b> で、変更したテクスチャだけをZIPに保存します。ほかの人は <b class="k">MOD</b> タブの <b class="k">ZIP・7Z・RARからインストール</b> でインストールし、そこでオフにしたり取り外したりできます。</p>
+<p class="note">雲の形、水面、時間帯はこのプログラムが作ったものです。ゲームの兵士は表示されません。</p>
+<p class="note">ステージの表示にはWebGL 2対応のグラフィックボードが必要です。</p>
+</section><section id="game"><h2>ゲームデータ</h2>
+<p><code>LINKDATA</code> のファイルを取り出したり、入れたりします。</p>
+<figure><a href="img/ja/game.webp"><img src="img/ja/game.webp" width="1440" height="860" loading="lazy" alt="取り出し、テクスチャの置き換え、取り込み。"></a><figcaption>取り出し、テクスチャの置き換え、取り込み。</figcaption></figure>
+<ul><li><b class="k">取り出す</b> は、最初から最後の番号までのファイルを保存します。テクスチャもDDSで取り出せます。</li><li><b class="k">最初のファイルをプレビュー</b> は、ファイルのモデルやテクスチャを表示します。</li><li><strong>テクスチャをまとめて置き換え：</strong><b class="k">DDSまたはPNGファイルを選ぶ</b> では、<code>0008-114.dds</code>（ファイル8、テクスチャ114）のような名前を使います。変更前にすべて確認します。そのファイルに合わないときは、すべてが合うファイルを探せます。</li><li><b class="k">取り込む</b> は、ゲームのファイルを別のファイルに置き換えます。元より大きくてもかまいません。</li><li><strong>バックアップ：</strong>置き換えたファイルはすべて残ります。<b class="k">元に戻す</b> は1つを戻し、<b class="k">版</b> は以前の版を表示し、<b class="k">すべて元に戻す</b> はすべて戻します。</li></ul>
+</section><section id="files"><h2>ゲームデータ：音声と圧縮</h2>
+<p><b class="k">ゲームデータ</b> タブの <b class="k">音声と圧縮</b> にあります。</p>
+<figure><a href="img/ja/files.webp"><img src="img/ja/files.webp" width="1440" height="400" loading="lazy" alt="変換の画面。"></a><figcaption>変換の画面。</figcaption></figure>
+<ol><li>変換の種類を選びます。音楽をOGG、KVS、BINにするか、ゲームのファイルを展開・圧縮します。</li><li>ファイル（複数可）と出力先フォルダーを選びます。</li><li><b class="k">変換</b> を押します。</li></ol>
+<p>ループ開始は、曲の終わりから戻る位置です。サンプル数で数えます。44100 Hzでは1秒が44100です。</p>
+</section><section id="saves"><h2>セーブデータ</h2>
+<figure><a href="img/ja/saves.webp"><img src="img/ja/saves.webp" width="1440" height="860" loading="lazy" alt="開いたセーブデータ。"></a><figcaption>開いたセーブデータ。</figcaption></figure>
+<p><b class="k">save.dat を選ぶ</b> を押します。どの版のものか自動で判別します。</p>
+<ul><li><strong>変換：</strong>英語版と中国語版の間で変換します。新しいコピーを作り、進行状況は変わりません。</li><li><strong>編集：</strong>武将ごとにレベル、統率、体力、攻撃などを変えられます。<b class="k">最大</b> はすべて上限にします。<b class="k">すべてのステージを解放</b> はステージを解放します。最後に <b class="k">変更を保存</b> を押します。</li><li><strong>日本語版：</strong>版ごとに鍵が違います。<b class="k">日本語版のセーブデータから学習</b> で日本語版の <code>save.dat</code> を1つ渡すと、鍵を学習します。</li></ul>
+<p class="note">保存する前にゲームを終了してください。最初の状態は <code>.bak</code> として残ります。</p>
+</section><section id="backups"><h2>保存場所</h2>
+<div class="wide"><table><thead><tr><th>場所</th><th>内容</th></tr></thead><tbody><tr><td>ゲームのフォルダーの <code>DLC Tool backups</code></td><td>変更前の <code>LINKDATA</code> のファイルと、<code>RES</code> のコピー。</td></tr><tr><td><code>RES</code> の隣の <code>DLC Tool mods</code></td><td>各MODのアンインストールに必要なもの。削除しないでください。</td></tr><tr><td><code>RES</code> や衣装フォルダーの中の <code>removed</code></td><td>削除した項目や外した衣装のファイル。</td></tr><tr><td><code>.bak</code> ファイル</td><td>編集したファイルの最初の状態。</td></tr><tr><td>プログラムの隣</td><td><code>settings.json</code>（設定）、<code>save_keys.json</code>（日本語版セーブデータの鍵）、<code>known_dlcs.json</code>（一覧に追加したDLC）、<code>scenes.json</code>（保存したシーン）、<code>thumbs</code>（衣装と武器の画像。削除してもかまいません）、<code>dlc_tool_error.txt</code>（エラー）。</td></tr></tbody></table></div>
+</section><section id="problems"><h2>困ったときは</h2>
+<div class="wide"><table><thead><tr><th>症状</th><th>対処</th></tr></thead><tbody><tr><td>ゲームが落ちる、名前が空になる</td><td>名前だけ <code>J</code> や <code>T</code> から <code>E</code> に変えたファイルです。<b class="k">英語に翻訳</b> で直してください。</td></tr><tr><td>MODを入れたらゲームが落ちる</td><td>MODを1つずつオフにします。<b class="k">RESフォルダーを点検</b> も使ってください。</td></tr><tr><td>自分のDLCがゲームに出ない</td><td>最後の文字がゲームの版と合っているか、<code>D</code> ファイルが足りているかを確認します。</td></tr><tr><td>武器や動物が ??? になる</td><td>将星モードの武器屋で受け取ってください。</td></tr><tr><td>ファイルを変更できないと表示される</td><td>ゲームを終了して、もう一度試してください。</td></tr><tr><td>設定が保存されない</td><td>プログラムを「ドキュメント」など別のフォルダーに移してください。</td></tr><tr><td>3D表示が出ない</td><td>ブラウザーのWebGLがオフです。ハードウェア アクセラレーションをオンにしてください。</td></tr><tr><td>予期しないエラー</td><td>プログラムの隣の <code>dlc_tool_error.txt</code> に記録されます。<b class="k">ヘルプ</b> の <b class="k">エラーレポート…</b> で、それと必要なパソコンの情報をZIPに保存できます。名前やフォルダーは含まれません。自動では送信されないので、プロジェクトのGitHubページに添付してください。</td></tr></tbody></table></div>
+</section>
+</main></div>
+<script>document.querySelector('.langs').addEventListener('click',e=>{const a=e.target.closest('a');if(a)a.hash=location.hash});const L=[...document.querySelectorAll('nav li a')];const O=new IntersectionObserver(E=>E.forEach(e=>{if(e.isIntersecting)L.forEach(a=>a.hash==='#'+e.target.id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))}),{rootMargin:'-10% 0px -80% 0px'});document.querySelectorAll('section').forEach(s=>O.observe(s))</script>
+</body>
+</html>
