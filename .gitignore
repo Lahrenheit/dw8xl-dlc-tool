@@ -1,0 +1,15 @@
+# Portable Python: only for the release ZIP
+/runtime/
+/build/
+/dist/
+*.spec
+version_info.txt
+__pycache__/
+*.pyc
+# Written by the program
+settings.json
+save_keys.json
+dlc_tool_error.txt
+known_dlcs.json
+scenes.json
+/thumbs/
